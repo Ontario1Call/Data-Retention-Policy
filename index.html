@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Retention & Classification · Executive Brief · Ontario One Call</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;1,700&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --lime:        #8dc63f;
+    --lime-dark:   #6fa82e;
+    --lime-light:  #c4e07a;
+    --lime-bg:     #f0f8e2;
+    --forest:      #3d5a1e;
+    --forest-dark: #2a3f12;
+    --forest-mid:  #4a6a22;
+    --olive:       #5a7a2a;
+    --white:       #ffffff;
+    --off-white:   #f7f8f4;
+    --gray-50:     #f4f5f0;
+    --gray-100:    #e8ebe0;
+    --gray-200:    #cdd3c0;
+    --gray-400:    #8a9480;
+    --gray-600:    #4a5244;
+    --gray-800:    #252b1e;
+    --nav-height:  68px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--white);
+    color: var(--gray-800);
+    line-height: 1.6;
+  }
+
+  /* ── HEADER ── */
+  .header-logo-bar {
+    background: var(--white);
+    padding: 18px 2rem 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    border-bottom: 1px solid var(--gray-100);
+  }
+  .header-logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .header-logo-icon {
+    height: 52px;
+    width: auto;
+  }
+  .header-right {
+    position: absolute;
+    right: 2rem;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .header-link {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--gray-600);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+  }
+  .header-cta {
+    background: var(--lime);
+    color: var(--white);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 10px 18px;
+    border-radius: 3px;
+    border: none;
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.18s;
+  }
+  .header-cta:hover { background: var(--lime-dark); }
+
+  /* ── SITE NAV ── */
+  .site-nav {
+    background: var(--white);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    position: sticky;
+    top: 0;
+    z-index: 200;
+  }
+  .nav-links-bar {
+    background: var(--forest);
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .nav-links-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .nav-playbook-badge {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.55);
+    padding: 8px 0;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--forest);
+    background-image: radial-gradient(circle, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 28px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, var(--forest), transparent);
+    pointer-events: none;
+  }
+  .hero-photo-strip {
+    position: absolute;
+    right: 0; top: 0; bottom: 0;
+    width: 55%;
+    display: flex;
+    overflow: hidden;
+  }
+  .hero-photo-strip::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 200px;
+    background: linear-gradient(to right, var(--forest), transparent);
+    z-index: 1;
+  }
+  .hero-img {
+    flex: 1;
+    background: var(--forest-mid);
+    object-fit: cover;
+  }
+  .hero-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 4rem 2rem 5rem;
+    position: relative;
+    z-index: 2;
+  }
+  .hero-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 1.25rem;
+  }
+  .hero-eyebrow-bar {
+    width: 28px; height: 2px;
+    background: var(--lime);
+    flex-shrink: 0;
+  }
+  .hero-eyebrow span {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--lime);
+  }
+  .hero h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(40px, 5.5vw, 68px);
+    font-weight: 800;
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    color: var(--white);
+    margin-bottom: 1.25rem;
+    max-width: 580px;
+  }
+  .hero h1 .lime { color: var(--lime); }
+  .hero-desc {
+    font-size: 15px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.72);
+    max-width: 460px;
+    line-height: 1.65;
+    margin-bottom: 2rem;
+  }
+  .hero-pills {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .hero-pill {
+    border: 1px solid rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.65);
+    padding: 6px 14px;
+    border-radius: 3px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .hero-pill strong { color: var(--lime); }
+
+  /* ── STAT BAR ── */
+  .stat-bar {
+    background: var(--forest-dark);
+    border-top: 4px solid var(--lime);
+  }
+  .stat-bar-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .stat-item {
+    padding: 1.4rem 1rem;
+    text-align: center;
+    border-right: 1px solid rgba(255,255,255,0.08);
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--lime);
+    line-height: 1;
+    display: block;
+  }
+  .stat-label {
+    font-size: 11px;
+    color: rgba(255,255,255,0.55);
+    margin-top: 4px;
+    line-height: 1.4;
+    max-width: 130px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* ── SEARCH ── */
+  .search-strip {
+    background: var(--gray-50);
+    border-bottom: 1px solid var(--gray-100);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .search-strip svg { color: var(--gray-400); flex-shrink: 0; }
+  .search-strip input {
+    flex: 1;
+    padding: 13px 10px;
+    background: none;
+    border: none;
+    outline: none;
+    font-family: 'Barlow', sans-serif;
+    font-size: 14px;
+    color: var(--gray-800);
+  }
+  .search-strip input::placeholder { color: var(--gray-400); }
+  .search-clear {
+    padding: 5px 14px;
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: 3px;
+    cursor: pointer;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--gray-600);
+  }
+  .search-clear:hover { background: var(--gray-100); }
+
+  /* ── DEPT NAV (sticky tabs) ── */
+  .dept-nav-wrap {
+    background: var(--forest);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .dept-nav {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    overflow-x: auto;
+  }
+  .dept-tab {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 14px 20px;
+    border: none;
+    background: transparent;
+    color: rgba(255,255,255,0.55);
+    cursor: pointer;
+    transition: all 0.18s;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+  }
+  .dept-tab:hover {
+    color: var(--lime-light);
+    background: rgba(255,255,255,0.06);
+  }
+  .dept-tab.active {
+    color: var(--white);
+    background: rgba(141,198,63,0.12);
+    border-bottom-color: var(--lime);
+  }
+
+  /* ── CONTENT AREA (WHITE) ── */
+  .content-area {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 3rem 2rem 5rem;
+    background: var(--white);
+  }
+  .section { display: none; animation: slideIn 0.22s ease; }
+  .section.active { display: block; }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SECTION DIVIDER (lime flag style) ── */
+  .section-divider {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 1.75rem;
+    margin-top: 0;
+  }
+  .divider-flag {
+    width: 5px; height: 36px;
+    background: var(--lime);
+    border-radius: 1px;
+    flex-shrink: 0;
+  }
+  .divider-text h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--forest);
+  }
+  .divider-text p {
+    font-size: 13px;
+    color: var(--gray-400);
+    margin-top: 1px;
+  }
+
+  /* ── CALLOUT BOX ── */
+  .callout {
+    border-radius: 4px;
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    line-height: 1.7;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    border-left: 4px solid;
+  }
+  .callout.lime   { background: var(--lime-bg);               border-color: var(--lime);      color: var(--forest-dark); }
+  .callout.red    { background: #fef2f2;                       border-color: #dc2626;          color: #7f1d1d; }
+  .callout.teal   { background: #f0fdfa;                       border-color: #0d9488;          color: #134e4a; }
+  .callout.amber  { background: #fffbeb;                       border-color: #d97706;          color: #78350f; }
+  .callout-icon { font-size: 1rem; flex-shrink: 0; margin-top: 2px; }
+
+  /* ── Q&A ACCORDION ── */
+  .qa-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 2rem; }
+  .qa-card {
+    background: var(--white);
+    border: 1px solid var(--gray-100);
+    border-left: 3px solid var(--gray-200);
+    border-radius: 0 4px 4px 0;
+    overflow: hidden;
+    transition: border-color 0.18s, box-shadow 0.18s;
+  }
+  .qa-card:hover { border-left-color: var(--lime); box-shadow: 0 2px 8px rgba(61,90,30,0.08); }
+  .qa-q {
+    width: 100%;
+    text-align: left;
+    background: var(--white);
+    border: none;
+    padding: 14px 18px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'Barlow', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--gray-800);
+    gap: 12px;
+    transition: background 0.15s;
+  }
+  .qa-q:hover { background: var(--gray-50); }
+  .qa-q.open {
+    background: var(--forest);
+    color: var(--white);
+    border-radius: 0;
+  }
+  .qa-q.open .qa-arr { border-color: rgba(255,255,255,0.3); color: var(--lime); transform: rotate(180deg); }
+  .qa-arr {
+    width: 22px; height: 22px;
+    border: 1.5px solid var(--gray-200);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.55rem;
+    color: var(--gray-400);
+    flex-shrink: 0;
+    transition: transform 0.2s, border-color 0.15s;
+  }
+  .qa-a {
+    display: none;
+    padding: 14px 18px 16px;
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--gray-600);
+    background: var(--gray-50);
+    border-top: 1px solid var(--gray-100);
+  }
+  .qa-a.open { display: block; }
+
+  /* ── CLASSIFICATION CARDS ── */
+  .class-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin: 20px 0;
+  }
+  .class-card {
+    background: var(--white);
+    border: 1px solid var(--gray-100);
+    border-top: 3px solid var(--lime);
+    border-radius: 4px;
+    padding: 20px;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .class-card:hover { box-shadow: 0 6px 20px rgba(61,90,30,0.1); transform: translateY(-2px); }
+  .class-card.c1 { border-top-color: #0d9488; }
+  .class-card.c2 { border-top-color: #2563a8; }
+  .class-card.c3 { border-top-color: var(--lime); }
+  .class-card.c4 { border-top-color: #dc2626; }
+  .class-lvl {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .c1 .class-lvl { color: #0d9488; }
+  .c2 .class-lvl { color: #2563a8; }
+  .c3 .class-lvl { color: var(--lime-dark); }
+  .c4 .class-lvl { color: #dc2626; }
+  .class-card h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--forest);
+    margin-bottom: 8px;
+  }
+  .class-card p { font-size: 13px; color: var(--gray-600); line-height: 1.6; }
+  .class-badge {
+    display: inline-block;
+    margin-top: 10px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 3px;
+    background: var(--gray-50);
+    color: var(--gray-400);
+    border: 1px solid var(--gray-100);
+  }
+
+  /* ── PRIORITY HIERARCHY ── */
+  .hierarchy { margin: 16px 0 8px; display: flex; flex-direction: column; gap: 4px; }
+  .hier-row { display: flex; align-items: stretch; }
+  .hier-num {
+    width: 44px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--white);
+    border-radius: 4px 0 0 4px;
+    flex-shrink: 0;
+  }
+  .hier-row:nth-child(1) .hier-num { background: #dc2626; }
+  .hier-row:nth-child(2) .hier-num { background: var(--lime-dark); }
+  .hier-row:nth-child(3) .hier-num { background: var(--gray-400); }
+  .hier-body {
+    flex: 1;
+    background: var(--white);
+    border: 1px solid var(--gray-100);
+    border-left: none;
+    border-radius: 0 4px 4px 0;
+    padding: 11px 18px;
+  }
+  .hier-title { font-size: 14px; font-weight: 600; color: var(--gray-800); }
+  .hier-sub { font-size: 12px; color: var(--gray-400); margin-top: 2px; }
+
+  /* ── ROLES TABLE ── */
+  .roles-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    border: 1px solid var(--gray-100);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .roles-table th {
+    background: var(--forest);
+    color: rgba(255,255,255,0.75);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 11px 18px;
+    text-align: left;
+  }
+  .roles-table td {
+    padding: 13px 18px;
+    border-bottom: 1px solid var(--gray-100);
+    vertical-align: top;
+    line-height: 1.65;
+    color: var(--gray-600);
+    background: var(--white);
+  }
+  .roles-table tr:last-child td { border-bottom: none; }
+  .roles-table tr:hover td { background: var(--gray-50); }
+  .role-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--forest) !important;
+    white-space: nowrap;
+    width: 170px;
+  }
+
+  /* ── CONTACT CARD ── */
+  .contact-card {
+    background: var(--forest);
+    border-radius: 4px;
+    padding: 24px 28px;
+    margin-top: 24px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .contact-icon {
+    width: 48px; height: 48px;
+    background: var(--lime);
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+  }
+  .contact-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--lime);
+    margin-bottom: 2px;
+  }
+  .contact-value { font-size: 15px; font-weight: 600; color: var(--white); }
+  .contact-link a { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 14px; }
+  .contact-link a:hover { color: var(--lime); }
+  .contact-div { width: 1px; height: 40px; background: rgba(255,255,255,0.15); flex-shrink: 0; }
+
+  /* ── SEARCH RESULT TAG ── */
+  .result-tag {
+    display: inline-block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    background: var(--lime-bg);
+    color: var(--forest);
+    border: 1px solid var(--gray-200);
+    padding: 2px 8px;
+    border-radius: 3px;
+    margin-left: 10px;
+    vertical-align: middle;
+  }
+  mark { background: rgba(141,198,63,0.3); color: inherit; border-radius: 2px; padding: 0 1px; }
+  .no-results { text-align: center; padding: 60px; color: var(--gray-400); }
+  .no-results .big { font-size: 2.5rem; margin-bottom: 12px; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--forest-dark);
+    color: rgba(255,255,255,0.45);
+    padding: 20px 2rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  footer strong { color: var(--lime); }
+
+  @media (max-width: 640px) {
+    .header-logo-bar { padding: 14px 1rem; }
+    .hero-inner, .content-area, .search-strip, .dept-nav { padding-left: 1rem; padding-right: 1rem; }
+    .hero-photo-strip { display: none; }
+    .stat-bar-inner { grid-template-columns: repeat(2, 1fr); }
+    .class-grid { grid-template-columns: 1fr; }
+    footer { padding: 16px 1rem; flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-logo-bar">
+    <div class="header-logo">
+      <img class="header-logo-icon" src="data:image/png;base64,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AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/9k=" alt="Ontario One Call" />
+    </div>
+    <div class="header-right">
+      <a href="#" class="header-link">FR</a>
+      <a href="https://www.ontarioonecall.ca" class="header-cta">&#11041; Request a Locate</a>
+    </div>
+  </div>
+  <div class="site-nav">
+    <div class="nav-links-bar">
+      <div class="nav-links-inner">
+        <div class="nav-playbook-badge">Data Retention &amp; Classification Policy · Executive Brief · April 2026</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-bar"></div>
+      <span>Data Governance · Executive Brief</span>
+    </div>
+    <h1>
+      Data Retention &amp;<br>
+      <span class="lime">Classification Policy</span>
+    </h1>
+    <p class="hero-desc">An executive guide to Ontario One Call's data governance framework — covering classification levels, retention obligations, deletion rules, compliance standards, and organizational accountability.</p>
+    <div class="hero-pills">
+      <div class="hero-pill"><strong>Effective:</strong> April 15, 2026</div>
+      <div class="hero-pill"><strong>Owner:</strong> Digital Office</div>
+      <div class="hero-pill"><strong>Scope:</strong> All Staff &amp; Systems</div>
+      <div class="hero-pill"><strong>Classification:</strong> Internal</div>
+    </div>
+  </div>
+</div>
+
+<!-- STATS BAR -->
+<div class="stat-bar">
+  <div class="stat-bar-inner">
+    <div class="stat-item">
+      <span class="stat-num">4</span>
+      <div class="stat-label">Data Classification Levels</div>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">0</span>
+      <div class="stat-label">Policy Exceptions Currently Permitted</div>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">2</span>
+      <div class="stat-label">Regulatory Standards Satisfied</div>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">100%</span>
+      <div class="stat-label">Staff &amp; System Applicability</div>
+    </div>
+  </div>
+</div>
+
+<!-- SEARCH -->
+<div class="search-strip">
+  <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="M21 21l-4.35-4.35"/></svg>
+  <input type="text" id="searchInput" placeholder="Search the policy — questions, topics, keywords…" oninput="handleSearch()">
+  <button class="search-clear" onclick="clearSearch()">Clear</button>
+</div>
+
+<!-- DEPT NAV -->
+<div class="dept-nav-wrap">
+  <div class="dept-nav">
+    <button class="dept-tab active" onclick="showTab('overview',this)">👤 Overview</button>
+    <button class="dept-tab" onclick="showTab('classification',this)">🏷 Classification</button>
+    <button class="dept-tab" onclick="showTab('retention',this)">📦 Retention</button>
+    <button class="dept-tab" onclick="showTab('deletion',this)">🗑 Deletion</button>
+    <button class="dept-tab" onclick="showTab('compliance',this)">⚖️ Compliance</button>
+    <button class="dept-tab" onclick="showTab('governance',this)">🔑 Governance</button>
+    <button class="dept-tab" id="searchTabBtn" onclick="showTab('searchView',this)" style="display:none">🔍 Search Results</button>
+  </div>
+</div>
+
+<!-- MAIN CONTENT (WHITE BACKGROUND) -->
+<div class="content-area">
+
+  <!-- OVERVIEW -->
+  <div class="section active" id="overview">
+    <div class="section-divider">
+      <div class="divider-flag"></div>
+      <div class="divider-text">
+        <h2>Policy Overview</h2>
+        <p>Why this policy exists, who it applies to, and what executives are accountable for</p>
+      </div>
+    </div>
+    <div class="callout lime">
+      <span class="callout-icon">📌</span>
+      <div><strong>Purpose:</strong> This policy establishes how Ontario One Call classifies, retains, and disposes of all data — ensuring legal compliance, minimizing organizational risk, and controlling storage costs across all formats and systems.</div>
+    </div>
+    <div class="qa-list">
+      <div class="qa-card"><button class="qa-q" onclick="tog(this)">Why does this policy exist?<span class="qa-arr">▾</span></button><div class="qa-a">Without a clear retention policy, organizations face elevated legal exposure, unnecessary storage costs, and regulatory compliance gaps. This policy satisfies <strong>Ontario Government Security Standard GO-ITS 25.0</strong> (sections 3.4.1 &amp; 5.2.3) and the <strong>Payment Card Industry Data Security Standard</strong>, both of which explicitly require documented data classification and retention practices.</div></div>
+      <div class="qa-card"><button class="qa-q" onclick="tog(this)">Who does this policy apply to?<span class="qa-arr">▾</span></button><div class="qa-a">The policy applies universally — to <strong>all data created, stored, shared, used, archived, or deleted</strong> by Ontario One Call, regardless of format, system, or role. This includes executives, all employees, contractors, and internal partners.</div></div>
+      <div class="qa-card"><button class="qa-q" onclick="tog(this)">What are the key obligations for executives?<span class="qa-arr">▾</span></button><div class="qa-a">Executives are expected to <strong>champion data minimization</strong> within their business units, ensure teams classify data correctly, and support the regular review and disposal of excess information. The <strong>CEO holds specific authority</strong> to approve any future policy exceptions — currently, no exceptions are permitted.</div></div>
+      <div class="qa-card"><button class="qa-q" onclick="tog(this)">What are the risks of non-compliance?<span class="qa-arr">▾</span></button><div class="qa-a">Non-compliance creates three risk categories: <strong>Legal exposure</strong> (over-retention increases litigation risk), <strong>Financial cost</strong> (unnecessary storage overhead), and <strong>Security risk</strong> (excess data expands the attack surface in a breach). When business needs and regulations conflict, legal obligations always take precedence.</div></div>
+      <div class="qa-card"><button class="qa-q" onclick="tog(this)">What does "purpose-driven retention" mean?<span class="qa-arr">▾</span></button><div class="qa-a">Data must be retained only for as long as it serves its original business, legal, or regulatory purpose. Once that purpose is fulfilled, data must be securely disposed of. Holding data indefinitely "just in case" is not compliant with this policy.</div></div>
+    </div>
+  </div>
+
+  <!-- CLASSIFICATION -->
+  <div class="section" id="classification">
+    <div class="section-divider">
+      <div class="divider-flag"></div>
+      <div class="divider-text">
+        <h2>Data Classification</h2>
+        <p>All Ontario One Call data must be labeled and protected according to one of four levels — from creation through disposal</p>
+      </div>
+    </div>
+    <div class="callout lime">
+      <span class="callout-icon">🏷️</span>
+      <div>Classification is <strong>mandatory for all data</strong>. Data Owners are accountable for ensuring their data's classification remains accurate as sensitivity, regulatory obligations, or business purposes evolve.</div>
+    </div>
+    <div class="class-grid">
+      <div class="class-card c1"><div class="class-lvl">Level 1 · Public</div><h4>Public</h4><p>Information approved for public release. Lowest risk to the organization. Minimal security controls required.</p><span class="class-badge">Lowest Risk</span></div>
+      <div class="class-card c2"><div class="class-lvl">Level 2 · Internal</div><h4>Internal</h4><p>Business information not intended for public sharing. Standard security controls apply. Restricted to employees and authorized internal partners.</p><span class="class-badge">Standard Risk</span></div>
+      <div class="class-card c3"><div class="class-lvl">Level 3 · Restricted</div><h4>Restricted</h4><p>Sensitive operational or business data. Enhanced security controls required. Access is strictly limited on a need-to-know basis.</p><span class="class-badge">Elevated Risk</span></div>
+      <div class="class-card c4"><div class="class-lvl">Level 4 · Confidential</div><h4>Confidential</h4><p>Highly sensitive data including PII and trade secrets. Highest security standards. Encryption and explicit authorization required for all access.</p><span class="class-badge">Highest Risk</span></div>
+    </div>
+    <div class="qa-list">
+      <div class="qa-card"><button class="qa-q" onclick="tog(this)">Can classification levels change over time?<span class="qa-arr">▾</span></button><div class="qa-a">Yes. Data must be reclassified when its sensitivity changes, when legal or regulatory obligations shift, or when its business purpose evolves. <strong>Data Owners are responsible</strong> for keeping classifications accurate throughout the full data lifecycle — not just at the point of creation.</div></div>
+      <div class="qa-card"><button class="qa-q" onclick="tog(this)">How does classification determine where data is stored?<span class="qa-arr">▾</span></button><div class="qa-a">Higher classifications require approved storage locations, encryption at rest and in transit, and strictly limited access controls. Public or Internal data carries fewer restrictions but must still comply with all applicable policy requirements.</div></div>
+    </div>
+  </div>
+
+  <!-- RETENTION -->
+  <div class="section" id="retention">
+    <div class="section-divider">
+      <div class="divider-flag"></div>
+      <div class="divider-text">
+        <h2>Retention Principles</h2>
+        <p>Data is kept only for as long as it serves a defined business, legal, or regulatory purpose</p>
+      </div>
+    </div>
+    <div class="callout teal">
+      <span class="callout-icon">✅</span>
+      <div><strong>Core principle:</strong> Retain data only as long as necessary for its original purpose. Once that purpose is fulfilled, data must be securely disposed of. Retention periods vary by data type and are set by Data Owners.</div>
+    </div>
+    <div class="qa-list">
+      <div class="qa-card"><button class="qa-q" onclick="tog(this)">How long is personal data typically retained?<span class="qa-arr">▾</span></button><div class="qa-a">Retention periods vary by data type, legal requirements, and business purpose. Personal data is generally retained only as long as necessary for its defined purpose, after which it is deleted or anonymized. <strong>Data Owners set the specific retention schedule</strong> for their data.</div></div>
+      <div class="qa-card"><button class="qa-q" onclick="tog(this)">Do emails and Teams chats fall under this policy?<span class="qa-arr">▾</span></button><div class="qa-a">Yes. Emails, chat messages, and attachments containing business information are classified as records. They must be <strong>classified appropriately, retained per schedule, and deleted when no longer required</strong> — unless subject to a legal hold.</div></div>
+      <div class="qa-card"><button class="qa-q" onclick="tog(this)">Are drafts and working documents included?<span class="qa-arr">▾</span></button><div class="qa-a">Yes. All drafts and working files must be classified and must not be retained beyond their useful purpose. They can generally be disposed of once a finalized version is approved, unless a legal requirement exists to keep them.</div></div>
+      <div class="qa-card"><button class="qa-q" onclick="tog(this)">What happens if data is kept longer than allowed?<span class="qa-arr">▾</span></button><div class="qa-a">Over-retention creates compounding risks: greater likelihood of legal litigation, increased breach exposure, and inflated storage costs. The organization has an active and ongoing obligation to review and dispose of excess data regularly.</div></div>
+    </div>
+  </div>
+
+  <!-- DELETION -->
+  <div class="section" id="deletion">
+    <div class="section-divider">
+      <div class="divider-flag"></div>
+      <div class="divider-text">
+        <h2>Deletion &amp; Disposal</h2>
+        <p>Secure disposal is permanent and irreversible — once deleted under this policy, data cannot be recovered</p>
+      </div>
+    </div>
+    <div class="callout red">
+      <span class="callout-icon">⚠️</span>
+      <div><strong>Irreversible:</strong> Once data has been deleted in compliance with this policy, it cannot be recovered. Ensure any data with ongoing operational value has been retained or migrated <em>before</em> disposal is triggered.</div>
+    </div>
+    <div class="qa-list">
+      <div class="qa-card"><button class="qa-q" onclick="tog(this)">How is data securely deleted?<span class="qa-arr">▾</span></button><div class="qa-a">Secure deletion uses methods specifically designed to prevent data recovery. For physical documents: <strong>secure shredding</strong>. For electronic data: <strong>approved digital wiping or cryptographic erasure</strong>. Standard file deletion does not constitute secure disposal under this policy.</div></div>
+      <div class="qa-card"><button class="qa-q" onclick="tog(this)">Are backups and archives subject to the same rules?<span class="qa-arr">▾</span></button><div class="qa-a">Yes. Backups are <strong>fully subject to the retention policy</strong>. They cannot be used to extend data's effective life beyond its scheduled deletion date. Backup management must ensure data is removed from all systems — including archives — when its retention period expires.</div></div>
+      <div class="qa-card"><button class="qa-q" onclick="tog(this)">Can individuals request deletion of their personal data?<span class="qa-arr">▾</span></button><div class="qa-a">Yes. Under Canadian privacy law, individuals have the right to request deletion or correction of their personal information. These rights are subject to specific legal exceptions and must be handled through the appropriate internal process.</div></div>
+    </div>
+  </div>
+
+  <!-- COMPLIANCE -->
+  <div class="section" id="compliance">
+    <div class="section-divider">
+      <div class="divider-flag"></div>
+      <div class="divider-text">
+        <h2>Compliance &amp; Exceptions</h2>
+        <p>Legal obligations always take precedence — no exceptions to this policy are currently permitted</p>
+      </div>
+    </div>
+    <div class="callout red">
+      <span class="callout-icon">🚫</span>
+      <div><strong>No exceptions permitted.</strong> Any future exception must undergo a formal risk assessment by the Digital Office and receive <strong>CEO-level approval</strong>. Requests that bypass this process are not valid.</div>
+    </div>
+    <p style="font-size:14px;color:var(--gray-600);margin-bottom:14px;line-height:1.7;">When business requirements and regulatory obligations conflict, this priority order governs every decision:</p>
+    <div class="hierarchy">
+      <div class="hier-row"><div class="hier-num">1</div><div class="hier-body"><div class="hier-title">Legal &amp; Regulatory Obligations</div><div class="hier-sub">Non-negotiable — always takes precedence over all other considerations</div></div></div>
+      <div class="hier-row"><div class="hier-num">2</div><div class="hier-body"><div class="hier-title">Business Requirements</div><div class="hier-sub">Addressed within the bounds of full legal compliance</div></div></div>
+      <div class="hier-row"><div class="hier-num">3</div><div class="hier-body"><div class="hier-title">Risk Management</div><div class="hier-sub">Informs scheduling and controls where discretion applies</div></div></div>
+    </div>
+    <div style="height:20px;"></div>
+    <div class="qa-list">
+      <div class="qa-card"><button class="qa-q" onclick="tog(this)">What compliance standards does this policy satisfy?<span class="qa-arr">▾</span></button><div class="qa-a">This policy satisfies two external requirements: <strong>Ontario Government Security Standard GO-ITS 25.0</strong> (sections 3.4.1 &amp; 5.2.3), which mandates data classification and retention policies; and the <strong>Payment Card Industry Data Security Standard (PCI DSS)</strong>, which requires documented data handling practices for organizations processing cardholder data.</div></div>
+      <div class="qa-card"><button class="qa-q" onclick="tog(this)">Where is the authoritative policy document?<span class="qa-arr">▾</span></button><div class="qa-a">The authoritative source is the <strong>Data Retention and Classification Policy, dated April 15, 2026</strong>. Supporting materials — including Appendix A and executive presentations — are available in the Digital Office policy repository.</div></div>
+    </div>
+  </div>
+
+  <!-- GOVERNANCE -->
+  <div class="section" id="governance">
+    <div class="section-divider">
+      <div class="divider-flag"></div>
+      <div class="divider-text">
+        <h2>Roles &amp; Governance</h2>
+        <p>Clear accountability across the organization ensures consistent, compliant policy implementation</p>
+      </div>
+    </div>
+    <div class="callout amber">
+      <span class="callout-icon">👤</span>
+      <div>Data minimization is <strong>everyone's responsibility</strong>. Excess, outdated, or redundant information must be regularly reviewed and securely disposed of — regardless of role or seniority.</div>
+    </div>
+    <table class="roles-table">
+      <thead><tr><th>Role</th><th>Key Responsibilities</th></tr></thead>
+      <tbody>
+        <tr><td class="role-name">Board</td><td>Approve the data retention and classification policy.</td></tr>
+        <tr><td class="role-name">CEO</td><td>Review the data retention policy. Approve any exceptional requests — currently, no exceptions are permitted.</td></tr>
+        <tr><td class="role-name">Legal / DPO</td><td>Review retention schedules and classifications. Assess regulatory changes. Manage legal holds that override standard deletion rules.</td></tr>
+        <tr><td class="role-name">Data Owners</td><td>Define appropriate retention periods. Assign and maintain accurate classifications throughout the full data lifecycle.</td></tr>
+        <tr><td class="role-name">Data Stewards</td><td>Operationally implement the data retention policy within their systems and day-to-day workflows.</td></tr>
+        <tr><td class="role-name">Digital Office</td><td>Maintain and publish the policy. Review and adjudicate exception requests before escalating to executive approval.</td></tr>
+      </tbody>
+    </table>
+    <div class="contact-card">
+      <div class="contact-icon">✉️</div>
+      <div><div class="contact-label">Policy Owner</div><div class="contact-value">Digital Office</div></div>
+      <div class="contact-div"></div>
+      <div class="contact-link"><div class="contact-label">Contact Email</div><a href="mailto:DigitalOffice@ON1Call.com">DigitalOffice@ON1Call.com</a></div>
+      <div class="contact-div"></div>
+      <div><div class="contact-label">Effective Date</div><div style="font-size:14px;font-weight:600;color:rgba(255,255,255,0.65);">April 15, 2026</div></div>
+    </div>
+  </div>
+
+  <!-- SEARCH VIEW -->
+  <div class="section" id="searchView">
+    <div class="section-divider">
+      <div class="divider-flag"></div>
+      <div class="divider-text"><h2>Search Results</h2></div>
+    </div>
+    <div id="searchOutput"></div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div><strong>Ontario One Call</strong> &nbsp;·&nbsp; Data Retention &amp; Classification Policy &nbsp;·&nbsp; Executive Brief &nbsp;·&nbsp; April 2026</div>
+  <div>Digital Office &nbsp;·&nbsp; <strong>DigitalOffice@ON1Call.com</strong> &nbsp;·&nbsp; Internal</div>
+</footer>
+
+<script>
+const DB = [
+  {s:"Overview",q:"Why does this policy exist?",a:"Without a clear retention policy, organizations face elevated legal exposure, unnecessary storage costs, and regulatory compliance gaps. This policy satisfies Ontario Government Security Standard GO-ITS 25.0 (sections 3.4.1 & 5.2.3) and the Payment Card Industry Data Security Standard, both of which explicitly require documented data classification and retention practices."},
+  {s:"Overview",q:"Who does this policy apply to?",a:"The policy applies universally — to all data created, stored, shared, used, archived, or deleted by Ontario One Call, regardless of format, system, or role. This includes executives, all employees, contractors, and internal partners."},
+  {s:"Overview",q:"What are the key obligations for executives?",a:"Executives are expected to champion data minimization within their business units, ensure teams classify data correctly, and support the regular review and disposal of excess information. The CEO holds specific authority to approve any future policy exceptions — currently, no exceptions are permitted."},
+  {s:"Overview",q:"What are the risks of non-compliance?",a:"Non-compliance creates three risk categories: Legal exposure (over-retention increases litigation risk), Financial cost (unnecessary storage overhead), and Security risk (excess data expands the attack surface in a breach). When business needs and regulations conflict, legal obligations always take precedence."},
+  {s:"Overview",q:"What does 'purpose-driven retention' mean?",a:"Data must be retained only for as long as it serves its original business, legal, or regulatory purpose. Once that purpose is fulfilled, data must be securely disposed of. Holding data indefinitely 'just in case' is not compliant with this policy."},
+  {s:"Classification",q:"Can classification levels change over time?",a:"Yes. Data must be reclassified when its sensitivity changes, when legal or regulatory obligations shift, or when its business purpose evolves. Data Owners are responsible for keeping classifications accurate throughout the full data lifecycle."},
+  {s:"Classification",q:"How does classification determine where data is stored?",a:"Higher classifications require approved storage locations, encryption at rest and in transit, and strictly limited access controls. Public or Internal data carries fewer restrictions but must still comply with all applicable policy requirements."},
+  {s:"Retention",q:"How long is personal data typically retained?",a:"Retention periods vary by data type, legal requirements, and business purpose. Personal data is generally retained only as long as necessary for its defined purpose, after which it is deleted or anonymized. Data Owners set the specific retention schedule for their data."},
+  {s:"Retention",q:"Do emails and Teams chats fall under this policy?",a:"Yes. Emails, chat messages, and attachments containing business information are classified as records. They must be classified appropriately, retained per schedule, and deleted when no longer required — unless subject to a legal hold."},
+  {s:"Retention",q:"Are drafts and working documents included?",a:"Yes. All drafts and working files must be classified and must not be retained beyond their useful purpose. They can generally be disposed of once a finalized version is approved, unless a legal requirement exists to keep them."},
+  {s:"Retention",q:"What happens if data is kept longer than allowed?",a:"Over-retention creates compounding risks: greater likelihood of legal litigation, increased breach exposure, and inflated storage costs. The organization has an active and ongoing obligation to review and dispose of excess data regularly."},
+  {s:"Deletion",q:"How is data securely deleted?",a:"Secure deletion uses methods specifically designed to prevent data recovery. For physical documents: secure shredding. For electronic data: approved digital wiping or cryptographic erasure. Standard file deletion does not constitute secure disposal under this policy."},
+  {s:"Deletion",q:"Are backups and archives subject to the same rules?",a:"Yes. Backups are fully subject to the retention policy. They cannot be used to extend data's effective life beyond its scheduled deletion date. Backup management must ensure data is removed from all systems including archives when its retention period expires."},
+  {s:"Deletion",q:"Can individuals request deletion of their personal data?",a:"Yes. Under Canadian privacy law, individuals have the right to request deletion or correction of their personal information. These rights are subject to specific legal exceptions and must be handled through the appropriate internal process."},
+  {s:"Compliance",q:"What compliance standards does this policy satisfy?",a:"This policy satisfies two external requirements: Ontario Government Security Standard GO-ITS 25.0 (sections 3.4.1 & 5.2.3), which mandates data classification and retention policies; and the Payment Card Industry Data Security Standard (PCI DSS), which requires documented data handling practices for organizations processing cardholder data."},
+  {s:"Compliance",q:"Where is the authoritative policy document?",a:"The authoritative source is the Data Retention and Classification Policy, dated April 15, 2026. Supporting materials including Appendix A and executive presentations are available in the Digital Office policy repository."},
+];
+function tog(btn){btn.classList.toggle('open');btn.nextElementSibling.classList.toggle('open');}
+function showTab(id,btn){document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));document.querySelectorAll('.dept-tab').forEach(b=>b.classList.remove('active'));document.getElementById(id).classList.add('active');if(btn)btn.classList.add('active');}
+function esc(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
+function handleSearch(){
+  const q=document.getElementById('searchInput').value.trim();
+  const st=document.getElementById('searchTabBtn');
+  if(!q){st.style.display='none';showTab('overview',document.querySelector('.dept-tab'));return;}
+  st.style.display='inline-flex';
+  document.querySelectorAll('.dept-tab').forEach(b=>b.classList.remove('active'));
+  st.classList.add('active');
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById('searchView').classList.add('active');
+  const rx=new RegExp(`(${esc(q)})`,'gi');
+  const res=DB.filter(i=>i.q.toLowerCase().includes(q.toLowerCase())||i.a.toLowerCase().includes(q.toLowerCase()));
+  const out=document.getElementById('searchOutput');
+  if(!res.length){out.innerHTML=`<div class="no-results"><div class="big">🔍</div>No results for "<strong>${q}</strong>"</div>`;return;}
+  out.innerHTML=`<p style="font-size:13px;color:var(--gray-400);margin-bottom:16px;">${res.length} result${res.length!==1?'s':''} for "<strong style='color:var(--gray-800)'>${q}</strong>"</p>`;
+  const list=document.createElement('div');list.className='qa-list';
+  res.forEach(item=>{
+    const card=document.createElement('div');card.className='qa-card';
+    const hq=item.q.replace(rx,'<mark>$1</mark>');
+    const ha=item.a.replace(rx,'<mark>$1</mark>');
+    card.innerHTML=`<button class="qa-q" onclick="tog(this)"><span>${hq}<span class="result-tag">${item.s}</span></span><span class="qa-arr">&#9662;</span></button><div class="qa-a">${ha}</div>`;
+    list.appendChild(card);
+  });
+  out.appendChild(list);
+}
+function clearSearch(){document.getElementById('searchInput').value='';handleSearch();}
+</script>
+</body>
+</html>
